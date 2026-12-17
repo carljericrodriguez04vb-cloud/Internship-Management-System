@@ -136,3 +136,37 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* Animate dashboard controls as they appear, then provide clear hover and press feedback. */
+@keyframes clickable-enter {
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-brand,
+  .account-menu button,
+  .side-nav a,
+  .app-main .button,
+  .data-table a {
+    animation: clickable-enter 500ms ease-out both;
+  }
+
+  .side-nav a:nth-child(1) { animation-delay: 50ms; }
+  .side-nav a:nth-child(2) { animation-delay: 100ms; }
+  .side-nav a:nth-child(3) { animation-delay: 150ms; }
+  .side-nav a:nth-child(4) { animation-delay: 200ms; }
+  .side-nav a:nth-child(5) { animation-delay: 250ms; }
+  .side-nav a:nth-child(6) { animation-delay: 300ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-brand,
+  .account-menu button,
+  .side-nav a,
+  .app-main .button,
+  .data-table a {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+  }
+}
